@@ -31,7 +31,7 @@
         <li class="nav-item">
             <a class="nav-link" href="#">
                 <span class="icon-bg"><i class="mdi mdi-checkbox-blank-circle menu-icon"></i></span>
-                <span class="menu-title">Icons</span>
+                <span class="menu-title">Wendoly</span>
             </a>
         </li>
         <li class="nav-item nav-category">Authentication</li>
