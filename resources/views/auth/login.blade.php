@@ -22,7 +22,7 @@
                 <div class="col-lg-6 d-flex align-items-center justify-content-center">
                     <div class="auth-form-transparent text-left p-3">
                         <div class="brand-logo">
-                            <img src="{{ asset('assets/images/logo-dark.svg') }}" alt="logo">
+                            <img src="{{ asset('assets/images/logo1.png') }}" alt="logo">
                         </div>
                         <h4>Bienvenido al sistema de pago de agua!</h4>
                         <h6 class="font-weight-light">Santa Cruz Analco!</h6>

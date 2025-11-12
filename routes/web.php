@@ -29,3 +29,5 @@ Route::get('/clientes/create', [ClienteController::class, 'create'])
 Route::post('/clientes', [ClienteController::class, 'store'])
     ->middleware('auth')
     ->name('clientes.store');
+
+// Route::get()
