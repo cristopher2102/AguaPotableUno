@@ -16,6 +16,13 @@
                 <span class="menu-title">Contratos</span>
             </a>
         </li>
+        {{-- contrato --}}
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
+                <span class="menu-title">Temporal</span>
+            </a>
+        </li>
 
         <li class="nav-item nav-category">Administración</li>
         {{-- Registro de encargados --}}

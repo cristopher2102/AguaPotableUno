@@ -1,45 +1,57 @@
 <?php
-
+//app/Http/Controllers/ClienteController.php
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Cliente;
+use Illuminate\Http\Request;
 
 class ClienteController extends Controller
 {
-    /**
-     * Mostrar el formulario de creación de clientes
-     */
-    public function create()
+    public function index()
     {
-        return view('clientes.create');
+        $clientes = Cliente::all();
+        return view('UsuarioCliente', compact('clientes'));
     }
 
-    /**
-     * Guardar un nuevo cliente en la base de datos
-     */
     public function store(Request $request)
     {
-        // Validar datos
         $request->validate([
-            'nombre' => 'required|string|max:255',
-            'segundo_nombre' => 'nullable|string|max:255',
-            'apellido_paterno' => 'required|string|max:255',
-            'apellido_materno' => 'required|string|max:255',
-            'numero_servicio' => 'required|unique:clientes,numero_servicio',
-            'numero_toma' => 'required|unique:clientes,numero_toma',
-            'calle' => 'required|string|max:255',
-            'numero_exterior' => 'required|string|max:255',
-            'telefono' => 'required|string|max:20',
-            'correo' => 'nullable|email|max:255',
-            'calle_1' => 'required|string|max:255',
-            'calle_2' => 'required|string|max:255',
+            'nombre'    => 'required|string|max:20',
+            'apaterno'  => 'required|string|max:20',
+            'amaterno'  => 'required|string|max:20',
+            'correo'    => 'required|email|max:50',
+            'telefono'  => 'required|numeric',
         ]);
 
-        // Crear cliente
         Cliente::create($request->all());
 
-        // Redirigir con mensaje de éxito
-        return redirect()->route('clientes.create')->with('success', 'Cliente registrado correctamente.');
+        return redirect()->route('clientes.index')
+                         ->with('success', 'Cliente registrado correctamente.');
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'nombre'    => 'required|string|max:20',
+            'apaterno'  => 'required|string|max:20',
+            'amaterno'  => 'required|string|max:20',
+            'correo'    => 'required|email|max:50',
+            'telefono'  => 'required|numeric',
+        ]);
+
+        $cliente = Cliente::findOrFail($id);
+        $cliente->update($request->all());
+
+        return redirect()->route('clientes.index')
+                         ->with('success', 'Cliente actualizado correctamente.');
+    }
+
+    public function destroy($id)
+    {
+        $cliente = Cliente::findOrFail($id);
+        $cliente->delete();
+
+        return redirect()->route('clientes.index')
+                         ->with('success', 'Cliente eliminado correctamente.');
     }
 }

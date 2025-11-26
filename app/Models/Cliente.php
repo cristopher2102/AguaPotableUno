@@ -1,26 +1,17 @@
 <?php
 
+// app/Models/Cliente.php
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Cliente extends Model
 {
-    use HasFactory;
+    protected $table = 'clientes';      // o el nombre real de tu tabla
+    protected $primaryKey = 'idCliente';
+    public $timestamps = false;         // si tu tabla no tiene created_at/updated_at
 
     protected $fillable = [
-        'nombre',
-        'segundo_nombre',
-        'apellido_paterno',
-        'apellido_materno',
-        'numero_servicio',
-        'numero_toma',
-        'calle',
-        'numero_exterior',
-        'telefono',
-        'correo',
-        'calle_1',
-        'calle_2',
+        'nombre', 'apaterno', 'amaterno', 'correo', 'telefono',
     ];
 }
