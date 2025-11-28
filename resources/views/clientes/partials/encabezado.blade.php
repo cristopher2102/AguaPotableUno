@@ -3,9 +3,11 @@
         <h4 class="card-title mb-0">Clientes Registrados</h4>
         <p class="card-description mb-0">
             Lista de usuarios de la toma de agua
+            {{--
             <span class="badge badge-info ml-2">
                 Total: {{ $clientes->count() }}
             </span>
+            --}}
         </p>
     </div>
 

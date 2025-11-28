@@ -1,12 +1,6 @@
 <nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
 
     <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-        <a class="navbar-brand brand-logo" href="{{ url('/') }}">
-            <img src="{{ asset('assets/images/logo.svg') }}" alt="logo" />
-        </a>
-        <a class="navbar-brand brand-logo-mini" href="{{ url('/') }}">
-            <img src="{{ asset('assets/images/logo-mini.svg') }}" alt="logo" />
-        </a>
     </div>
 
     <div class="navbar-menu-wrapper d-flex align-items-stretch">
@@ -21,7 +15,7 @@
                     <div class="input-group-prepend bg-transparent">
                         <i class="input-group-text border-0 mdi mdi-magnify"></i>
                     </div>
-                    <input type="text" class="form-control bg-transparent border-0" placeholder="Search products">
+                    <input type="text" class="form-control bg-transparent border-0" placeholder="Barra de busqueda">
                 </div>
             </form>
         </div>
@@ -42,47 +36,7 @@
                 </div>
             </li>
 
-            <li class="nav-item dropdown d-none d-md-block">
-                <a class="nav-link dropdown-toggle" id="projectDropdown" href="#" data-toggle="dropdown" aria-expanded="false"> Projects </a>
-                <div class="dropdown-menu navbar-dropdown" aria-labelledby="projectDropdown">
-                    <a class="dropdown-item" href="#">
-                        <i class="mdi mdi-eye-outline mr-2"></i>View Project </a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="#">
-                        <i class="mdi mdi-pencil-outline mr-2"></i>Edit Project </a>
-                </div>
-            </li>
-
-            <li class="nav-item nav-language dropdown d-none d-md-block">
-                <a class="nav-link dropdown-toggle" id="languageDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
-                    <div class="nav-language-icon">
-                        <i class="flag-icon flag-icon-us" title="us" id="us"></i>
-                    </div>
-                    <div class="nav-language-text">
-                        <p class="mb-1 text-black">English</p>
-                    </div>
-                </a>
-                <div class="dropdown-menu navbar-dropdown" aria-labelledby="languageDropdown">
-                    <a class="dropdown-item" href="#">
-                        <div class="nav-language-icon mr-2">
-                            <i class="flag-icon flag-icon-ae" title="ae" id="ae"></i>
-                        </div>
-                        <div class="nav-language-text">
-                            <p class="mb-1 text-black">Arabic</p>
-                        </div>
-                    </a>
-                    <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="#">
-                        <div class="nav-language-icon mr-2">
-                            <i class="flag-icon flag-icon-gb" title="GB" id="gb"></i>
-                        </div>
-                        <div class="nav-language-text">
-                            <p class="mb-1 text-black">English</p>
-                        </div>
-                    </a>
-                </div>
-            </li>
-
+            {{-- 
             <li class="nav-item nav-profile dropdown">
                 <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
                     <div class="nav-profile-img">
@@ -129,6 +83,7 @@
                     </div>
                 </div>
             </li>
+             --}}
 
             <li class="nav-item dropdown">
                 <a class="nav-link count-indicator dropdown-toggle" id="messageDropdown" href="#" data-toggle="dropdown" aria-expanded="false">
@@ -170,7 +125,7 @@
                     <h6 class="p-3 mb-0 text-center">4 new messages</h6>
                 </div>
             </li>
-
+            {{--  
             <li class="nav-item dropdown">
                 <a class="nav-link count-indicator dropdown-toggle" id="notificationDropdown" href="#" data-toggle="dropdown">
                     <i class="mdi mdi-bell-outline"></i>
@@ -217,6 +172,7 @@
                     <h6 class="p-3 mb-0 text-center">See all notifications</h6>
                 </div>
             </li>
+            --}}
         </ul>
 
         <button class="navbar-toggler navbar-toggler-right d-lg-none align-self-center" type="button" data-toggle="offcanvas">
