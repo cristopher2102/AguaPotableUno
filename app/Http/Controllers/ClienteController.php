@@ -7,6 +7,7 @@ use App\Models\Cliente;
 use App\Models\Persona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class ClienteController extends Controller
 {
@@ -33,68 +34,102 @@ class ClienteController extends Controller
      * El contrato se manejará en otro módulo porque necesita idToma, etc.
      */
     public function store(Request $request)
-    {
-        $request->validate([
-            'nombre'      => 'required|string|max:25',
-            'ap_paterno'  => 'required|string|max:25',
-            'ap_materno'  => 'nullable|string|max:25',
-            'telefono'    => 'nullable|string|max:15',
-            'email'       => 'nullable|email|max:50',
+{
+    $request->validate([
+        'nombre'      => 'required|string|max:25',
+        'ap_paterno'  => 'required|string|max:25',
+        'ap_materno'  => 'nullable|string|max:25',
+        'telefono'    => 'nullable|string|max:15',
+        'email'       => 'nullable|email|max:50',
+        'calle'       => 'nullable|string|max:100',
+        'num_casa'    => 'nullable|string|max:10',
+        'curp'        => 'nullable|string|max:18',
+        'ine'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+    ]);
+
+    DB::transaction(function () use ($request) {
+        // 1) Crear persona
+        $persona = Persona::create([
+            'nombre'      => $request->nombre,
+            'ap_paterno'  => $request->ap_paterno,
+            'ap_materno'  => $request->ap_materno,
+            'telefono'    => $request->telefono,
+            'email'       => $request->email,
+            'calle'       => $request->calle,
+            'num_casa'    => $request->num_casa,
+            'curp'        => $request->curp,
         ]);
 
-        DB::transaction(function () use ($request) {
-            // 1) Crear persona
-            $persona = Persona::create([
-                'nombre'      => $request->nombre,
-                'ap_paterno'  => $request->ap_paterno,
-                'ap_materno'  => $request->ap_materno,
-                'telefono'    => $request->telefono,
-                'email'       => $request->email,
-            ]);
+        // 2) Guardar INE si viene archivo
+        $inePath = null;
+        if ($request->hasFile('ine')) {
+            // se guarda en storage/app/public/ine
+            $inePath = $request->file('ine')->store('ine', 'public');
+        }
 
-            // 2) Crear cliente ligado a esa persona
-            Cliente::create([
-                'idPersona' => $persona->idPersona,
-                'ine_path'  => null, // luego lo puedes actualizar al subir la INE
-            ]);
-        });
+        // 3) Crear cliente ligado a persona
+        Cliente::create([
+            'idPersona' => $persona->idPersona,
+            'ine_path'  => $inePath,
+        ]);
+    });
 
-        return redirect()
-            ->route('usuario.cliente')
-            ->with('success', 'Cliente registrado correctamente.');
-    }
+    return redirect()
+        ->route('usuario.cliente')
+        ->with('success', 'Cliente registrado correctamente.');
+}
+
 
     /**
      * Actualizar datos del cliente (realmente actualiza la PERSONA)
      */
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'nombre'      => 'required|string|max:25',
-            'ap_paterno'  => 'required|string|max:25',
-            'ap_materno'  => 'nullable|string|max:25',
-            'telefono'    => 'nullable|string|max:15',
-            'email'       => 'nullable|email|max:50',
+    $request->validate([
+        'nombre'      => 'required|string|max:25',
+        'ap_paterno'  => 'required|string|max:25',
+        'ap_materno'  => 'nullable|string|max:25',
+        'telefono'    => 'nullable|string|max:15',
+        'email'       => 'nullable|email|max:50',
+        'calle'       => 'nullable|string|max:100',
+        'num_casa'    => 'nullable|string|max:10',
+        'curp'        => 'nullable|string|max:18',
+        'ine'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+    ]);
+
+    DB::transaction(function () use ($request, $id) {
+        $cliente = Cliente::with('persona')->findOrFail($id);
+
+        // Actualizar persona
+        $cliente->persona->update([
+            'nombre'      => $request->nombre,
+            'ap_paterno'  => $request->ap_paterno,
+            'ap_materno'  => $request->ap_materno,
+            'telefono'    => $request->telefono,
+            'email'       => $request->email,
+            'calle'       => $request->calle,
+            'num_casa'    => $request->num_casa,
+            'curp'        => $request->curp,
         ]);
 
-        DB::transaction(function () use ($request, $id) {
-            // Cliente con su persona
-            $cliente = Cliente::with('persona')->findOrFail($id);
+        // Actualizar INE si se envía nuevo archivo
+        if ($request->hasFile('ine')) {
+            // borrar archivo anterior si existía
+            if ($cliente->ine_path) {
+                Storage::disk('public')->delete($cliente->ine_path);
+            }
 
-            // Actualizar persona
-            $cliente->persona->update([
-                'nombre'      => $request->nombre,
-                'ap_paterno'  => $request->ap_paterno,
-                'ap_materno'  => $request->ap_materno,
-                'telefono'    => $request->telefono,
-                'email'       => $request->email,
-            ]);
-        });
+            $inePath = $request->file('ine')->store('ine', 'public');
+            $cliente->ine_path = $inePath;
+            $cliente->save();
+        }
+    });
 
-        return redirect()
-            ->route('usuario.cliente')
-            ->with('success', 'Cliente actualizado correctamente.');
+    return redirect()
+        ->route('usuario.cliente')
+        ->with('success', 'Cliente actualizado correctamente.');
     }
+
 
     /**
      * "Inactivar" cliente:
