@@ -3,7 +3,7 @@
         <li class="nav-item nav-category">Clientes</li>
         {{-- Usuarios --}}
         <li class="nav-item">
-            <a class="nav-link" href="{{ route('clientes.create') }}">
+            <a class="nav-link" href="{{ route('usuario.cliente') }}">
                 <span class="icon-bg"><i class="mdi mdi-account-multiple"></i></span>
                 <span class="menu-title">usuarios</span>
             </a>
