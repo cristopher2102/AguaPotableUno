@@ -35,8 +35,20 @@
 
         <li class="nav-item">
             <a class="nav-link" href="#">
+<<<<<<< HEAD
                 <span class="icon-bg"><i class="mdi mdi-checkbox-blank-circle menu-icon"></i></span>
                 <span class="menu-title">Mapa geográfico</span>
+=======
+                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
+                <span class="menu-title">Pagos</span>
+            </a>
+        </li>
+        <li class="nav-item nav-category">UI Elements</li>
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <span class="icon-bg"><i class="mdi mdi-contacts menu-icon"></i></span>
+                <span class="menu-title">Buttons</span>
+>>>>>>> af6a0d47f91cd58b0c67ff1525dd5be087e803cd
             </a>
         </li>
 
