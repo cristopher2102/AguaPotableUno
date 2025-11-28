@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ClienteController;
 
-// Redirigir la raíz al login
+// Redirigir raíz al login
 Route::get('/', function() {
     return redirect()->route('login');
 });
@@ -18,9 +18,19 @@ Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-// CLIENTES (protegido)
+// =========================
+//   RUTA NUEVA DE CLIENTE
+// =========================
 
-// Mostrar formulario de clientes
+Route::get('/usuarioCliente', function () {
+    return view('clientes.UsuarioCliente');// resources/views/usuarioCliente.blade.php
+})->middleware('auth')->name('usuario.cliente');
+
+// =========================
+//     CRUD CLIENTES
+// =========================
+
+// Mostrar formulario de registro de clientes
 Route::get('/clientes/create', [ClienteController::class, 'create'])
     ->middleware('auth')
     ->name('clientes.create');
@@ -29,5 +39,3 @@ Route::get('/clientes/create', [ClienteController::class, 'create'])
 Route::post('/clientes', [ClienteController::class, 'store'])
     ->middleware('auth')
     ->name('clientes.store');
-
-// Route::get()

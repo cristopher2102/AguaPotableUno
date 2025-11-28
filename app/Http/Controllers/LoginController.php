@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\UsuarioSistema;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -17,23 +19,30 @@ class LoginController extends Controller
     public function login(Request $request)
     {
         $request->validate([
-            'usuario' => 'required|string',
+            'usuario'  => 'required|string',
             'password' => 'required|string',
         ]);
 
-        $credentials = $request->only('usuario', 'password');
+        $usuario  = $request->input('usuario');
+        $password = $request->input('password');
 
-        // Intentar iniciar sesión
-        if (Auth::attempt($credentials)) {
-            $user = Auth::user();
+        // Buscar al usuario en la tabla usuario_sistema
+        $user = UsuarioSistema::where('usuario', $usuario)->first();
+
+        // Verificar que exista y que la contraseña sea correcta
+        if ($user && Hash::check($password, $user->password_hash)) {
+
+            // Iniciar sesión manualmente
+            Auth::login($user);
+
             $nombre = $user->nombre ?? $user->usuario;
-            //Redirigir al formulario de clientes con alerta SweetAlert2
+
             return redirect()
-                ->route('clientes.create')
+                ->route('usuario.cliente')
                 ->with('success', "Inicio de sesión exitoso. Bienvenido, {$nombre}");
         }
 
-        //Volver con mensaje de error para SweetAlert2
+        // Si falla, regresar al login con mensaje de error
         return back()
             ->with('error', 'Usuario o contraseña incorrectos')
             ->withInput();
