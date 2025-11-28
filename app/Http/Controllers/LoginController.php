@@ -49,9 +49,16 @@ class LoginController extends Controller
     }
 
     // Cerrar sesión
-    public function logout()
+    public function logout(Request $request)
     {
         Auth::logout();
-        return redirect()->route('login')->with('success', 'Sesión cerrada correctamente 👋');
+
+        // 💡 Esto es importante para que la sesión se invalide bien
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()
+            ->route('login')
+            ->with('success', 'Sesión cerrada correctamente 👋');
     }
 }

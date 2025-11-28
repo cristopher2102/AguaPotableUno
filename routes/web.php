@@ -16,49 +16,33 @@ Route::get('/', function() {
 // =========================
 
 // Mostrar login
-Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
+Route::get('/login', [LoginController::class, 'showLoginForm'])
+    ->name('login');
 
 // Procesar login
-Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
+Route::post('/login', [LoginController::class, 'login'])
+    ->name('login.submit');
 
 // Logout
-Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
-
-
-// =========================
-//      CLIENTES (VISTA)
-// =========================
-
-// Listado de clientes (vista UsuarioCliente.blade.php)
-Route::get('/usuarioCliente', [ClienteController::class, 'index'])
-    ->middleware('auth')
-    ->name('usuario.cliente');
-
+Route::post('/logout', [LoginController::class, 'logout'])
+    ->name('logout');
 
 // =========================
-//       CRUD CLIENTES
+//      RUTAS PROTEGIDAS
 // =========================
 
-// (Opcional) Mostrar formulario de registro de clientes en una vista aparte.
-// Úsalo solo si tienes el método create() en el controlador y una vista.
-// Si no lo usas, puedes comentar o eliminar esta ruta.
-/*
-Route::get('/clientes/create', [ClienteController::class, 'create'])
-    ->middleware('auth')
-    ->name('clientes.create');
-*/
+Route::middleware(['auth', 'prevent-back-history'])->group(function () {
 
-// Guardar cliente (desde el modal "Nuevo cliente")
-Route::post('/clientes', [ClienteController::class, 'store'])
-    ->middleware('auth')
-    ->name('clientes.store');
+    Route::get('/usuarioCliente', [ClienteController::class, 'index'])
+        ->name('usuario.cliente');
 
-// Actualizar cliente (desde el modal "Editar cliente")
-Route::put('/clientes/{id}', [ClienteController::class, 'update'])
-    ->middleware('auth')
-    ->name('clientes.update');
+    Route::post('/clientes', [ClienteController::class, 'store'])
+        ->name('clientes.store');
 
-// Inactivar cliente (desde el modal "Inactivar cliente")
-Route::delete('/clientes/{id}', [ClienteController::class, 'destroy'])
-    ->middleware('auth')
-    ->name('clientes.destroy');
+    Route::put('/clientes/{id}', [ClienteController::class, 'update'])
+        ->name('clientes.update');
+
+    Route::delete('/clientes/{id}', [ClienteController::class, 'destroy'])
+        ->name('clientes.destroy');
+});
+

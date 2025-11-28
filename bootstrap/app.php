@@ -11,8 +11,15 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            // 👇 Usamos el middleware de autenticación del framework
+            'auth' => \Illuminate\Auth\Middleware\Authenticate::class,
+
+            // 👇 Nuestro middleware personalizado para evitar que el navegador muestre vistas cacheadas
+            'prevent-back-history' => \App\Http\Middleware\PreventBackHistory::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
-    })->create();
+    })
+    ->create();

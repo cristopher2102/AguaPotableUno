@@ -8,7 +8,7 @@
                 <span class="menu-title">usuarios</span>
             </a>
         </li>
-        
+
         {{-- contrato --}}
         <li class="nav-item">
             <a class="nav-link" href="#">
@@ -71,10 +71,13 @@
         {{-- autentificacion--}}
         <li class="nav-item nav-category">Authentication</li>
         <li class="nav-item">
-            <a class="nav-link" href="{{ route('login') }}">
-                <span class="icon-bg"><i class="mdi mdi-login menu-icon"></i></span>
-                <span class="menu-title">Salir</span>
-            </a>
+            <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+                @csrf
+                <button type="submit" class="nav-link btn btn-link" style="padding-left: 0; text-align:left;">
+                    <span class="icon-bg"><i class="mdi mdi-logout menu-icon"></i></span>
+                    <span class="menu-title">Salir</span>
+                </button>
+            </form>
         </li>
     </ul>
 </nav>
