@@ -46,3 +46,5 @@ Route::middleware(['auth', 'prevent-back-history'])->group(function () {
         ->name('clientes.destroy');
 });
 
+Route::put('/clientes/activar/{id}', [ClienteController::class, 'activar'])->name('clientes.activar');
+

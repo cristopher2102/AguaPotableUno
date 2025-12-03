@@ -13,6 +13,7 @@ class Cliente extends Model
     protected $fillable = [
         'idPersona',
         'ine_path',
+        'activo',
     ];
 
     // Un cliente pertenece a una persona

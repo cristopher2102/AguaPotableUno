@@ -2,7 +2,7 @@
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             {{-- Creamos PERSONA + CLIENTE (con INE) --}}
-            <form action="{{ route('clientes.store') }}" method="POST" enctype="multipart/form-data">
+            <form id="formCrearCliente" action="{{ route('clientes.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header">
                     <h5 class="modal-title" id="modalCrearLabel">Agregar nuevo cliente</h5>

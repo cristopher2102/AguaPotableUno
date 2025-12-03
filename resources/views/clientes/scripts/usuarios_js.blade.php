@@ -16,37 +16,57 @@
 <script>
     // ===== FILTRO POR NOMBRE Y CONTRATO =====
     function filtrarTabla() {
-        let filtroNombre   = $('#searchNombre').val().toLowerCase();
+        let filtroNombre = $('#searchNombre').val().toLowerCase();
         let filtroContrato = $('#searchContrato').val().toLowerCase();
 
         $('#tablaClientes tbody tr').each(function () {
-            let textoNombre   = $(this).find('.col-nombre').text().toLowerCase();
+            let textoNombre = $(this).find('.col-nombre').text().toLowerCase();
             let textoContrato = $(this).find('.col-contrato').text().toLowerCase();
 
-            let coincideNombre   = !filtroNombre   || textoNombre.includes(filtroNombre);
+            let coincideNombre = !filtroNombre || textoNombre.includes(filtroNombre);
             let coincideContrato = !filtroContrato || textoContrato.includes(filtroContrato);
 
             $(this).toggle(coincideNombre && coincideContrato);
         });
     }
 
+    // ===== FILTRO ACTIVO / INACTIVO =====
+    function mostrarActivos() {
+        $('#tablaClientes tbody tr').each(function () {
+            // Ocultamos los inactivos (tienen table-secondary en el <tr>)
+            $(this).toggle(!$(this).hasClass('table-secondary'));
+        });
+    }
+
+    function mostrarInactivos() {
+        $('#tablaClientes tbody tr').each(function () {
+            // Solo mostramos las filas marcadas como inactivas
+            $(this).toggle($(this).hasClass('table-secondary'));
+        });
+    }
+
+    function mostrarTodos() {
+        $('#tablaClientes tbody tr').show();
+    }
+
     $(document).ready(function () {
 
+        // Buscadores por nombre / contrato
         $('#searchNombre, #searchContrato').on('keyup change', filtrarTabla);
 
         // ===== LLENAR MODAL DE VER =====
         $('.btn-ver').on('click', function () {
             let btn = $(this);
 
-            let nombre     = btn.data('nombre') || '';
-            let apPaterno  = btn.data('apPaterno') || '';
-            let apMaterno  = btn.data('apMaterno') || '';
-            let email      = btn.data('email') || '';
-            let telefono   = btn.data('telefono') || '';
-            let calle      = btn.data('calle') || '';
-            let numCasa    = btn.data('numCasa') || '';
-            let curp       = btn.data('curp') || '';
-            let ineUrl     = btn.data('ineUrl') || '';
+            let nombre = btn.data('nombre') || '';
+            let apPaterno = btn.data('apPaterno') || '';
+            let apMaterno = btn.data('apMaterno') || '';
+            let email = btn.data('email') || '';
+            let telefono = btn.data('telefono') || '';
+            let calle = btn.data('calle') || '';
+            let numCasa = btn.data('numCasa') || '';
+            let curp = btn.data('curp') || '';
+            let ineUrl = btn.data('ineUrl') || '';
 
             $('#ver_nombre_completo').text(
                 (nombre + ' ' + apPaterno + ' ' + apMaterno).trim()
@@ -66,7 +86,6 @@
             $('#ver_direccion').text(direccion);
 
             $('#ver_num_casa').text(numCasa || 'Sin número de casa');
-
             $('#ver_curp').text(curp || 'Sin CURP registrada');
 
             if (ineUrl) {
@@ -82,16 +101,16 @@
         $('.btn-editar').on('click', function () {
             let btn = $(this);
 
-            let id        = btn.data('id');
-            let nombre    = btn.data('nombre') || '';
+            let id = btn.data('id');
+            let nombre = btn.data('nombre') || '';
             let apPaterno = btn.data('apPaterno') || '';
             let apMaterno = btn.data('apMaterno') || '';
-            let email     = btn.data('email') || '';
-            let telefono  = btn.data('telefono') || '';
-            let calle     = btn.data('calle') || '';
-            let numCasa   = btn.data('numCasa') || '';
-            let curp      = btn.data('curp') || '';
-            let ineUrl    = btn.data('ineUrl') || '';
+            let email = btn.data('email') || '';
+            let telefono = btn.data('telefono') || '';
+            let calle = btn.data('calle') || '';
+            let numCasa = btn.data('numCasa') || '';
+            let curp = btn.data('curp') || '';
+            let ineUrl = btn.data('ineUrl') || '';
 
             $('#edit_idCliente').val(id);
             $('#edit_nombre').val(nombre);
@@ -126,5 +145,37 @@
             let url = "{{ url('clientes') }}/" + id; // DELETE /clientes/{id}
             $('#formInactivar').attr('action', url);
         });
+
+        // Limpiar modal de crear al cerrarse
+        $('#modalCrear').on('hidden.bs.modal', function () {
+            const form = document.getElementById('formCrearCliente');
+            if (form) form.reset();
+
+            $(this).find('.is-invalid').removeClass('is-invalid');
+            $(this).find('.invalid-feedback').remove();
+            $(this).find('.alert-danger').remove();
+        });
+        // ===== LLENAR MODAL DE ACTIVAR =====
+$('.btn-activar').on('click', function () {
+    let btn = $(this);
+    let id = btn.data('id');
+    let nombreCompleto = btn.data('nombre-completo');
+
+    $('#activarNombre').text(nombreCompleto);
+
+    // URL: PUT /clientes/activar/{id}
+    let url = "{{ url('clientes/activar') }}/" + id;
+    $('#formActivar').attr('action', url);
+});
+
     });
 </script>
+
+{{-- Reabrir modal de crear si hay errores --}}
+@if ($errors->any())
+    <script>
+        $(document).ready(function () {
+            $('#modalCrear').modal('show');
+        });
+    </script>
+@endif
