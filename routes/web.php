@@ -4,16 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ClienteController;
 
-// =========================
-//  REDIRECCIÓN RAÍZ -> LOGIN
-// =========================
 Route::get('/', function() {
     return redirect()->route('login');
 });
-
-// =========================
-//        AUTENTICACIÓN
-// =========================
 
 // Mostrar login
 Route::get('/login', [LoginController::class, 'showLoginForm'])
@@ -26,10 +19,6 @@ Route::post('/login', [LoginController::class, 'login'])
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
-
-// =========================
-//      RUTAS PROTEGIDAS
-// =========================
 
 Route::middleware(['auth', 'prevent-back-history'])->group(function () {
 

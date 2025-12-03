@@ -1,7 +1,7 @@
 <div class="modal fade" id="modalCrear" tabindex="-1" role="dialog" aria-labelledby="modalCrearLabel" aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
-            {{-- Creamos PERSONA + CLIENTE (con INE) --}}
+            {{-- crear usuario + ine + persona --}}
             <form id="formCrearCliente" action="{{ route('clientes.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <div class="modal-header">
@@ -12,7 +12,7 @@
                 </div>
 
                 <div class="modal-body">
-                    {{-- ERRORES DE VALIDACIÓN (opcional) --}}
+                    {{-- ERRORES DE VALIDACION --}}
                     @if ($errors->any())
                         <div class="alert alert-danger">
                             <h6 class="font-weight-bold mb-2">
@@ -127,7 +127,7 @@
                         </div>
                     </div>
 
-                    {{-- INE (archivo) --}}
+                    {{-- INE --}}
                     <div class="form-row">
                         <div class="form-group col-md-6">
                             <label for="ine">INE (foto o escaneo)</label>

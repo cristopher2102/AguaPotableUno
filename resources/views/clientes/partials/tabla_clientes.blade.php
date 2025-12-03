@@ -2,7 +2,6 @@
     <table class="table table-striped" id="tablaClientes">
         <thead>
             <tr>
-                {{-- Ya no mostramos ID por seguridad --}}
                 <th>Nombre</th>
                 <th>Apellido paterno</th>
                 <th>Apellido materno</th>
@@ -21,7 +20,7 @@
                     $ineUrl    = $cliente->ine_path ? asset('storage/' . $cliente->ine_path) : '';
                 @endphp
 
-                {{-- Si el cliente está inactivo, pintamos la fila en gris --}}
+                {{--cliente inactivo --}}
                 <tr class="{{ $cliente->activo ? '' : 'table-secondary' }}">
                     <td class="col-nombre">
                         {{ $persona->nombre ?? '' }}
@@ -43,7 +42,7 @@
                         @endif
                     </td>
 
-                    {{-- ESTADO DEL CLIENTE --}}
+                    {{-- estado del cliente --}}
                     <td>
                         @if ($cliente->activo)
                             <span class="badge badge-success">Activo</span>
@@ -53,7 +52,7 @@
                     </td>
 
                     <td class="text-center">
-                        {{-- Botón ver (siempre disponible) --}}
+                        {{-- boton ver todos los datos --}}
                         <button type="button"
                                 class="btn btn-sm btn-info btn-ver"
                                 data-id="{{ $cliente->idCliente }}"
@@ -72,7 +71,7 @@
                         </button>
 
                         @if ($cliente->activo)
-                            {{-- Botón editar (solo si está activo) --}}
+                            {{-- boton editar--}}
                             <button type="button"
                                     class="btn btn-sm btn-warning btn-editar"
                                     data-id="{{ $cliente->idCliente }}"
@@ -90,7 +89,7 @@
                                 <i class="mdi mdi-pencil"></i>
                             </button>
 
-                            {{-- Botón inactivar --}}
+                            {{-- boton inactivar  --}}
                             <button type="button"
                                     class="btn btn-sm btn-danger btn-inactivar"
                                     data-id="{{ $cliente->idCliente }}"
@@ -100,7 +99,7 @@
                                 <i class="mdi mdi-account-off"></i>
                             </button>
                         @else
-                            {{-- Botón activar (solo si está inactivo) --}}
+                            {{-- boton activar si esta inactivo--}}
                             <button type="button"
                                     class="btn btn-sm btn-success btn-activar"
                                     data-id="{{ $cliente->idCliente }}"

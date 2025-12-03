@@ -9,13 +9,11 @@ use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
-    // Mostrar el formulario de login
     public function showLoginForm()
     {
         return view('auth.login');
     }
 
-    // Procesar el login
     public function login(Request $request)
     {
         $request->validate([
@@ -26,13 +24,12 @@ class LoginController extends Controller
         $usuario  = $request->input('usuario');
         $password = $request->input('password');
 
-        // Buscar al usuario en la tabla usuario_sistema
+        // Buscar al usuario
         $user = UsuarioSistema::where('usuario', $usuario)->first();
 
-        // Verificar que exista y que la contraseña sea correcta
+        // Verificar
         if ($user && Hash::check($password, $user->password_hash)) {
 
-            // Iniciar sesión manualmente
             Auth::login($user);
 
             $nombre = $user->nombre ?? $user->usuario;
@@ -42,23 +39,22 @@ class LoginController extends Controller
                 ->with('success', "Inicio de sesión exitoso. Bienvenido, {$nombre}");
         }
 
-        // Si falla, regresar al login con mensaje de error
+        // error de contraseña o usuario
         return back()
             ->with('error', 'Usuario o contraseña incorrectos')
             ->withInput();
     }
 
-    // Cerrar sesión
+    // Cerrar sesion
     public function logout(Request $request)
     {
         Auth::logout();
 
-        // 💡 Esto es importante para que la sesión se invalide bien
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect()
             ->route('login')
-            ->with('success', 'Sesión cerrada correctamente 👋');
+            ->with('success', 'Sesión cerrada correctamente');
     }
 }

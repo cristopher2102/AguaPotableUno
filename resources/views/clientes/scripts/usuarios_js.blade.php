@@ -33,7 +33,7 @@
     // ===== FILTRO ACTIVO / INACTIVO =====
     function mostrarActivos() {
         $('#tablaClientes tbody tr').each(function () {
-            // Ocultamos los inactivos (tienen table-secondary en el <tr>)
+            // Ocultamos los inactivos
             $(this).toggle(!$(this).hasClass('table-secondary'));
         });
     }
@@ -51,10 +51,10 @@
 
     $(document).ready(function () {
 
-        // Buscadores por nombre / contrato
+        // Buscador por nombre 
         $('#searchNombre, #searchContrato').on('keyup change', filtrarTabla);
 
-        // ===== LLENAR MODAL DE VER =====
+        // llenar modal ver
         $('.btn-ver').on('click', function () {
             let btn = $(this);
 
@@ -97,7 +97,7 @@
             }
         });
 
-        // ===== LLENAR MODAL DE EDICIÓN =====
+        // llenar modal edicion
         $('.btn-editar').on('click', function () {
             let btn = $(this);
 
@@ -130,7 +130,7 @@
                 $('#edit_ine_actual').hide();
             }
 
-            let url = "{{ url('clientes') }}/" + id; // PUT /clientes/{id}
+            let url = "{{ url('clientes') }}/" + id; // agregar
             $('#formEditar').attr('action', url);
         });
 
@@ -142,11 +142,11 @@
 
             $('#inactivarNombre').text(nombreCompleto);
 
-            let url = "{{ url('clientes') }}/" + id; // DELETE /clientes/{id}
+            let url = "{{ url('clientes') }}/" + id; // desactivar
             $('#formInactivar').attr('action', url);
         });
 
-        // Limpiar modal de crear al cerrarse
+        // Limpiar modal
         $('#modalCrear').on('hidden.bs.modal', function () {
             const form = document.getElementById('formCrearCliente');
             if (form) form.reset();
@@ -155,23 +155,22 @@
             $(this).find('.invalid-feedback').remove();
             $(this).find('.alert-danger').remove();
         });
-        // ===== LLENAR MODAL DE ACTIVAR =====
-$('.btn-activar').on('click', function () {
-    let btn = $(this);
-    let id = btn.data('id');
-    let nombreCompleto = btn.data('nombre-completo');
+        // modal activar rellenar
+        $('.btn-activar').on('click', function () {
+            let btn = $(this);
+            let id = btn.data('id');
+            let nombreCompleto = btn.data('nombre-completo');
 
-    $('#activarNombre').text(nombreCompleto);
+            $('#activarNombre').text(nombreCompleto);
 
-    // URL: PUT /clientes/activar/{id}
-    let url = "{{ url('clientes/activar') }}/" + id;
-    $('#formActivar').attr('action', url);
-});
+            let url = "{{ url('clientes/activar') }}/" + id;
+            $('#formActivar').attr('action', url);
+        });
 
     });
 </script>
 
-{{-- Reabrir modal de crear si hay errores --}}
+{{-- habilitar modal en error  --}}
 @if ($errors->any())
     <script>
         $(document).ready(function () {

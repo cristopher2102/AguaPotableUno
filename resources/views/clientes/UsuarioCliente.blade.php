@@ -8,7 +8,7 @@
         <div class="card">
             <div class="card-body">
 
-                {{-- Encabezado: título, contador, buscadores y botón --}}
+                {{-- Encabezado--}}
                 @include('clientes.partials.encabezado')
                 <div class="mb-3">
                     <button class="btn btn-success btn-sm" onclick="mostrarActivos()">Mostrar activos</button>
@@ -16,7 +16,7 @@
                     <button class="btn btn-info btn-sm" onclick="mostrarTodos()">Mostrar todos</button>
                 </div>
 
-                {{-- Tabla de clientes --}}
+                {{-- tabla de clientes --}}
                 @include('clientes.partials.tabla_clientes')
 
                 {{-- Modales --}}
