@@ -4,24 +4,23 @@
     </div>
 
     <div class="d-flex align-items-center gap-2">
-        {{-- Buscador por nombre --}}
-        <div class="input-group mr-2" style="max-width: 260px;">
-            <div class="input-group-prepend">
-                <span class="input-group-text">
-                    <i class="mdi mdi-account-search"></i>
-                </span>
+        {{-- Buscador por nombre / nombre completo --}}
+        <form method="GET" action="{{ route('usuario.cliente') }}" id="formBuscarClientes" class="form-inline mr-2">
+
+            <div class="input-group" style="max-width: 260px;">
+                <div class="input-group-prepend">
+                    <span class="input-group-text">
+                        <i class="mdi mdi-account-search"></i>
+                    </span>
+                </div>
+
+                <input type="text" name="search" id="searchNombre" class="form-control"
+                    placeholder="Buscar por nombre..." value="{{ request('search') }}">
             </div>
-            <input type="text"
-                   id="searchNombre"
-                   class="form-control"
-                   placeholder="Barra de busqueda...">
-        </div>
+        </form>
 
         {{-- Botón agregar --}}
-        <button type="button"
-                class="btn btn-success btn-icon-text"
-                data-toggle="modal"
-                data-target="#modalCrear">
+        <button type="button" class="btn btn-success btn-icon-text" data-toggle="modal" data-target="#modalCrear">
             <i class="mdi mdi-account-plus btn-icon-prepend"></i>
             Nuevo cliente
         </button>

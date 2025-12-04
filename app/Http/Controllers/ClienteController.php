@@ -7,25 +7,42 @@ use App\Models\Persona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;   // <-- IMPORTANTE
+use Illuminate\Validation\Rule;
 
 class ClienteController extends Controller
 {
-    public function index()
-    {
-        $clientes = Cliente::with([
-            'persona',
-            'contratos' => function ($q) {
-                $q->where('activo', 1);
-            },
-        ])->get();
+    public function index(Request $request)
+{
+    $search = trim($request->input('search'));
 
-        return view('clientes.UsuarioCliente', compact('clientes'));
+    $query = Cliente::with([
+        'persona',
+        'contratos' => function ($q) {
+            $q->where('activo', 1);
+        },
+    ]);
+
+    if (!empty($search)) {
+        $query->whereHas('persona', function ($q) use ($search) {
+            $q->where(DB::raw("CONCAT(nombre, ' ', ap_paterno, ' ', COALESCE(ap_materno, ''))"), 'LIKE', "%{$search}%")
+              ->orWhere('nombre', 'LIKE', "%{$search}%")
+              ->orWhere('ap_paterno', 'LIKE', "%{$search}%")
+              ->orWhere('ap_materno', 'LIKE', "%{$search}%");
+        });
     }
+
+    $clientes = $query
+        ->orderBy('idCliente', 'desc')
+        ->paginate(6)
+        ->appends($request->query());
+
+    return view('clientes.UsuarioCliente', compact('clientes', 'search'));
+}
+
+
 
     public function store(Request $request)
     {
-        // 1) Validaciones de formato + CURP única
         $request->validate([
             'nombre'      => 'required|string|max:25',
             'ap_paterno'  => 'required|string|max:25',
@@ -34,7 +51,6 @@ class ClienteController extends Controller
             'email'       => 'nullable|email|max:50',
             'calle'       => 'nullable|string|max:100',
             'num_casa'    => 'nullable|string|max:10',
-            // CURP opcional, pero si la escriben debe tener 18 caracteres y ser única en persona
             'curp'        => 'nullable|string|size:18|unique:persona,curp',
             'ine'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ], [
@@ -56,7 +72,6 @@ class ClienteController extends Controller
                 ->withInput();
         }
 
-        // 3) guardar transaccion
         DB::transaction(function () use ($request) {
 
             $persona = Persona::create([
@@ -86,13 +101,12 @@ class ClienteController extends Controller
             ->with('success', 'Cliente registrado correctamente.');
     }
 
+
     public function update(Request $request, $id)
     {
-        // validacion de curp y nombre completo
         $cliente = Cliente::with('persona')->findOrFail($id);
         $persona = $cliente->persona;
 
-        // validacion de formato + CURP 
         $request->validate([
             'nombre'      => 'required|string|max:25',
             'ap_paterno'  => 'required|string|max:25',
@@ -105,7 +119,6 @@ class ClienteController extends Controller
                 'nullable',
                 'string',
                 'size:18',
-                // ignora el registro actual de persona al validar
                 Rule::unique('persona', 'curp')->ignore($persona->idPersona, 'idPersona'),
             ],
             'ine'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
@@ -116,7 +129,6 @@ class ClienteController extends Controller
             'ine.max'     => 'El archivo de INE no debe superar los 2 MB.',
         ]);
 
-        // validar nombre ignorar persona 
         $existeNombreCompleto = Persona::where('nombre', $request->nombre)
             ->where('ap_paterno', $request->ap_paterno)
             ->where('ap_materno', $request->ap_materno)
@@ -129,7 +141,6 @@ class ClienteController extends Controller
                 ->withInput();
         }
 
-        // actualizar
         DB::transaction(function () use ($request, $cliente) {
 
             $cliente->persona->update([
@@ -157,47 +168,43 @@ class ClienteController extends Controller
             ->with('success', 'Cliente actualizado correctamente.');
     }
 
+
     public function destroy($id)
-{
-    $cliente = Cliente::with('contratos')->findOrFail($id);
+    {
+        $cliente = Cliente::with('contratos')->findOrFail($id);
 
-    DB::transaction(function () use ($cliente) {
-        // desactivar contratos
-        foreach ($cliente->contratos as $contrato) {
-            $contrato->activo = 0;
-            $contrato->save();
-        }
+        DB::transaction(function () use ($cliente) {
+            foreach ($cliente->contratos as $contrato) {
+                $contrato->activo = 0;
+                $contrato->save();
+            }
 
-        // desactivar al cliente
-        $cliente->activo = 0;
-        $cliente->save();
-    });
+            $cliente->activo = 0;
+            $cliente->save();
+        });
 
-    return redirect()
-        ->route('usuario.cliente')
-        ->with('success', 'Cliente inactivado correctamente.');
-}
-
-public function activar($id)
-{
-    $cliente = Cliente::with('contratos')->findOrFail($id);
-
-    DB::transaction(function () use ($cliente) {
-        // Activar cliente
-        $cliente->activo = 1;
-        $cliente->save();
-
-        // Activar contratos
-        foreach ($cliente->contratos as $contrato) {
-            $contrato->activo = 1;
-            $contrato->save();
-        }
-    });
-
-    return redirect()
-        ->route('usuario.cliente')
-        ->with('success', 'Cliente activado correctamente.');
-}
+        return redirect()
+            ->route('usuario.cliente')
+            ->with('success', 'Cliente inactivado correctamente.');
+    }
 
 
+    public function activar($id)
+    {
+        $cliente = Cliente::with('contratos')->findOrFail($id);
+
+        DB::transaction(function () use ($cliente) {
+            $cliente->activo = 1;
+            $cliente->save();
+
+            foreach ($cliente->contratos as $contrato) {
+                $contrato->activo = 1;
+                $contrato->save();
+            }
+        });
+
+        return redirect()
+            ->route('usuario.cliente')
+            ->with('success', 'Cliente activado correctamente.');
+    }
 }

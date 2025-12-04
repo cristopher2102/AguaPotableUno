@@ -14,7 +14,7 @@
 @endif
 
 <script>
-    // ===== FILTRO POR NOMBRE Y CONTRATO =====
+    // ===== FILTRO POR NOMBRE Y CONTRATO (CLIENTE) =====
     function filtrarTabla() {
         let filtroNombre = $('#searchNombre').val().toLowerCase();
         let filtroContrato = $('#searchContrato').val().toLowerCase();
@@ -51,10 +51,23 @@
 
     $(document).ready(function () {
 
-        // Buscador por nombre 
-        $('#searchNombre, #searchContrato').on('keyup change', filtrarTabla);
+        // ===== BUSCAR POR CONTRATO EN VIVO (CLIENTE) =====
+        // Solo por contrato se filtra en la tabla actual
+        $('#searchContrato').on('keyup change', filtrarTabla);
 
-        // llenar modal ver
+        // ===== BUSCAR POR NOMBRE MIENTRAS ESCRIBES (SERVIDOR) =====
+        // Envía el formulario GET automáticamente con pequeño delay
+        let timerBusqueda = null;
+        $('#searchNombre').on('keyup', function () {
+            clearTimeout(timerBusqueda);
+
+            timerBusqueda = setTimeout(function () {
+                // enviamos el formulario GET
+                $('#formBuscarClientes').submit();
+            }, 400); // 400 ms de espera después de dejar de teclear
+        });
+
+        // ===== LLENAR MODAL VER =====
         $('.btn-ver').on('click', function () {
             let btn = $(this);
 
@@ -97,7 +110,7 @@
             }
         });
 
-        // llenar modal edicion
+        // ===== LLENAR MODAL EDICIÓN =====
         $('.btn-editar').on('click', function () {
             let btn = $(this);
 
@@ -146,7 +159,7 @@
             $('#formInactivar').attr('action', url);
         });
 
-        // Limpiar modal
+        // Limpiar modal crear
         $('#modalCrear').on('hidden.bs.modal', function () {
             const form = document.getElementById('formCrearCliente');
             if (form) form.reset();
@@ -155,7 +168,8 @@
             $(this).find('.invalid-feedback').remove();
             $(this).find('.alert-danger').remove();
         });
-        // modal activar rellenar
+
+        // ===== LLENAR MODAL ACTIVAR =====
         $('.btn-activar').on('click', function () {
             let btn = $(this);
             let id = btn.data('id');
@@ -170,7 +184,7 @@
     });
 </script>
 
-{{-- habilitar modal en error  --}}
+{{-- habilitar modal en error --}}
 @if ($errors->any())
     <script>
         $(document).ready(function () {

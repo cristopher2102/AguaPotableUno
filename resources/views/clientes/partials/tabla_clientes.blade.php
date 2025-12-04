@@ -20,7 +20,7 @@
                     $ineUrl    = $cliente->ine_path ? asset('storage/' . $cliente->ine_path) : '';
                 @endphp
 
-                {{--cliente inactivo --}}
+                {{-- cliente inactivo --}}
                 <tr class="{{ $cliente->activo ? '' : 'table-secondary' }}">
                     <td class="col-nombre">
                         {{ $persona->nombre ?? '' }}
@@ -52,7 +52,7 @@
                     </td>
 
                     <td class="text-center">
-                        {{-- boton ver todos los datos --}}
+                        {{-- botón ver --}}
                         <button type="button"
                                 class="btn btn-sm btn-info btn-ver"
                                 data-id="{{ $cliente->idCliente }}"
@@ -71,7 +71,7 @@
                         </button>
 
                         @if ($cliente->activo)
-                            {{-- boton editar--}}
+                            {{-- botón editar --}}
                             <button type="button"
                                     class="btn btn-sm btn-warning btn-editar"
                                     data-id="{{ $cliente->idCliente }}"
@@ -89,7 +89,7 @@
                                 <i class="mdi mdi-pencil"></i>
                             </button>
 
-                            {{-- boton inactivar  --}}
+                            {{-- botón inactivar --}}
                             <button type="button"
                                     class="btn btn-sm btn-danger btn-inactivar"
                                     data-id="{{ $cliente->idCliente }}"
@@ -99,7 +99,7 @@
                                 <i class="mdi mdi-account-off"></i>
                             </button>
                         @else
-                            {{-- boton activar si esta inactivo--}}
+                            {{-- botón activar --}}
                             <button type="button"
                                     class="btn btn-sm btn-success btn-activar"
                                     data-id="{{ $cliente->idCliente }}"
@@ -120,4 +120,9 @@
             @endforelse
         </tbody>
     </table>
+</div>
+
+{{-- Paginación --}}
+<div class="d-flex justify-content-center mt-3">
+    {{ $clientes->links() }}
 </div>
