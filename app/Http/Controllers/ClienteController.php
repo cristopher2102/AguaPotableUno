@@ -7,7 +7,7 @@ use App\Models\Persona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;   // <-- IMPORTANTE
+use Illuminate\Validation\Rule;  
 
 class ClienteController extends Controller
 {
@@ -25,7 +25,7 @@ class ClienteController extends Controller
 
     public function store(Request $request)
     {
-        // 1) Validaciones de formato + CURP única
+        //Validaciones de formato + CURP única
         $request->validate([
             'nombre'      => 'required|string|max:25',
             'ap_paterno'  => 'required|string|max:25',
@@ -34,7 +34,6 @@ class ClienteController extends Controller
             'email'       => 'nullable|email|max:50',
             'calle'       => 'nullable|string|max:100',
             'num_casa'    => 'nullable|string|max:10',
-            // CURP opcional, pero si la escriben debe tener 18 caracteres y ser única en persona
             'curp'        => 'nullable|string|size:18|unique:persona,curp',
             'ine'         => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
         ], [
