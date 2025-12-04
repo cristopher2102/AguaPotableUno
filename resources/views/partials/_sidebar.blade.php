@@ -12,15 +12,8 @@
         {{-- contrato --}}
         <li class="nav-item">
             <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
+                <span class="icon-bg"><i class="mdi mdi-account-card-details"></i></span>
                 <span class="menu-title">Contratos</span>
-            </a>
-        </li>
-        {{-- contrato --}}
-        <li class="nav-item">
-            <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
-                <span class="menu-title">Temporal</span>
             </a>
         </li>
 
@@ -28,50 +21,43 @@
         {{-- Registro de encargados --}}
         <li class="nav-item">
             <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-contacts menu-icon"></i></span>
+                <span class="icon-bg"><i class="mdi mdi-human-greeting"></i></span>
                 <span class="menu-title">Encargados</span>
             </a>
         </li>
 
         <li class="nav-item">
             <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-chart-bar menu-icon"></i></span>
-                <span class="menu-title">Pagos</span>
-            </a>
-        </li>
-        <li class="nav-item nav-category">UI Elements</li>
-        <li class="nav-item">
-            <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-contacts menu-icon"></i></span>
-                <span class="menu-title">Buttons</span>
-            </a>
-        </li>
-
-        <li class="nav-item">
-            <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-checkbox-blank-circle menu-icon"></i></span>
+                <span class="icon-bg"><i class="mdi mdi-cash-multiple"></i></span>
                 <span class="menu-title">Pagos</span>
             </a>
         </li>
 
         <li class="nav-item">
             <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-checkbox-blank-circle menu-icon"></i></span>
+                <span class="icon-bg"><i class="mdi mdi-format-line-style"></i></span>
                 <span class="menu-title">Periodo pagos</span>
             </a>
         </li>
 
         <li class="nav-item">
             <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-checkbox-blank-circle menu-icon"></i></span>
+                <span class="icon-bg"><i class="mdi mdi-map"></i></span>
                 <span class="menu-title">Secciones</span>
             </a>
         </li>
 
         <li class="nav-item">
             <a class="nav-link" href="#">
-                <span class="icon-bg"><i class="mdi mdi-checkbox-blank-circle menu-icon"></i></span>
+                <span class="icon-bg"><i class="mdi mdi-palette-advanced"></i></span>
                 <span class="menu-title">Tomas</span>
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <span class="icon-bg"><i class="mdi mdi-map-marker-multiple"></i></span>
+                <span class="menu-title">Mapa ubicaciones</span>
             </a>
         </li>
 
