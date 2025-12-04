@@ -7,7 +7,7 @@ use App\Models\Persona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Validation\Rule;  
+use Illuminate\Validation\Rule;   // <-- IMPORTANTE
 
 class ClienteController extends Controller
 {
