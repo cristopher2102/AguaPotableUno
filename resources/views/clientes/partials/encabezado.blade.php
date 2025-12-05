@@ -22,7 +22,7 @@
         {{-- Botón agregar --}}
         <button type="button" class="btn btn-success btn-icon-text" data-toggle="modal" data-target="#modalCrear">
             <i class="mdi mdi-account-plus btn-icon-prepend"></i>
-            Nuevo cliente
+            Nuevo usuario
         </button>
     </div>
 </div>

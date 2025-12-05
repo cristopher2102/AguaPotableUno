@@ -1,0 +1,216 @@
+/* ===========================
+   Quitar efectos raros al abrir el modal
+   =========================== */
+
+body.modal-open .main-panel,
+body.modal-open .content-wrapper,
+body.modal-open .page-body-wrapper {
+    opacity: 1 !important;
+    filter: none !important;
+}
+
+
+/* ===========================
+   Estilos generales para todos los modales
+   =========================== */
+
+.modal .modal-dialog .modal-content {
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+    filter: none !important;
+    color: #000000 !important;
+    border-radius: 0.4rem !important;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Asegurar que el diálogo se vea 100% */
+.modal.show .modal-dialog,
+.modal.fade.show .modal-dialog {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Fondo oscuro más ligero */
+.modal-backdrop.show {
+    opacity: 0.25 !important;
+}
+
+/* Header, body y footer genéricos */
+.modal-header {
+    border-bottom: none !important;
+    font-weight: 600;
+}
+
+.modal-body {
+    font-size: 15px;
+}
+
+.modal-footer {
+    border-top: none !important;
+}
+
+
+/* ===========================
+   Estilos por tipo de modal
+   =========================== */
+
+/* Activar */
+#modalActivar .modal-header {
+    background: #28a745;
+    color: #fff;
+}
+
+/* Inactivar */
+#modalInactivar .modal-header {
+    background: #dc3545;
+    color: #fff;
+}
+
+/* Editar */
+#modalEditar .modal-header {
+    background: #ffc107;
+    color: #000;
+}
+
+/* Eliminar */
+#modalEliminar .modal-header {
+    background: #bb0000;
+    color: #fff;
+}
+
+
+/* ===========================
+   Modal de detalles de cliente (si se usa con grid)
+   =========================== */
+
+.modal-detalle-cliente {
+    max-width: 800px;
+}
+
+.modal-detalle-cliente .modal-header {
+    background: #007bff;
+    color: #fff;
+}
+
+/* GRID */
+.detalle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 32px;
+}
+
+@media (max-width: 768px) {
+    .detalle-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.detalle-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.detalle-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+.detalle-value {
+    font-size: 15px;
+    color: #212529;
+}
+
+.detalle-value.is-empty {
+    color: #9ca3af;
+    font-style: italic;
+}
+
+
+/* ===========================
+   Modal: Ver detalles del cliente (tu modalVer actual)
+   =========================== */
+
+#modalVer .modal-dialog {
+    max-width: 800px;
+}
+
+#modalVer .modal-header {
+    background: #007bff;
+    color: #fff !important;
+}
+
+#modalVer dt {
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    font-size: 12.5px;
+    letter-spacing: .4px;
+}
+
+#modalVer dd {
+    color: #212529;
+    font-size: 15px;
+}
+
+#modalVer dd.text-muted,
+#modalVer dd .text-muted {
+    color: #9ca3af !important;
+    font-style: italic;
+}
+
+#modalVer .modal-footer {
+    padding: 12px 18px 16px;
+}
+
+
+/* ===========================
+   Modal: Agregar nuevo cliente
+   =========================== */
+#modalCrear .modal-dialog {
+    max-width: 900px; /* más ancho */
+}
+
+#modalCrear .modal-header {
+    background: #17a2b8 !important;
+    color: #fff !important;
+}
+
+#modalCrear .modal-content {
+    border-radius: 0.6rem;
+}
+
+#modalCrear .modal-body {
+    padding: 28px 32px;
+}
+
+#modalCrear label {
+    font-weight: 600;
+    color: #333;
+}
+
+#modalCrear .form-control,
+#modalCrear .form-control-file {
+    border-radius: 0.45rem;
+}
+
+#modalCrear .modal-footer {
+    padding: 12px 18px 16px;
+}
+
+#modalCrear .btn-success {
+    background: #198754;
+    border-color: #198754;
+    font-weight: 600;
+}
+
+
+/* ===========================
+   Modal: Editar cliente
+   mismo tamaño que modalCrear
+   =========================== */
+#modalEditar .modal-dialog {
+    max-width: 900px; /* igual que modalCrear */
+}

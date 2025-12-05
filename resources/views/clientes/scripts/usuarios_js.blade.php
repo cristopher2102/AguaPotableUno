@@ -180,9 +180,27 @@
             let url = "{{ url('clientes/activar') }}/" + id;
             $('#formActivar').attr('action', url);
         });
+        if (!correo) {
+            $('#detalleCorreo')
+                .text('Sin correo registrado')
+                .addClass('is-empty');
+        } else {
+            $('#detalleCorreo')
+                .text(correo)
+                .removeClass('is-empty');
+        }
 
     });
 </script>
+<script>
+    document.querySelectorAll('.solo-numeros').forEach(input => {
+        input.addEventListener('input', function () {
+            this.value = this.value.replace(/\D/g, '');
+        });
+    });
+</script>
+
+
 
 {{-- habilitar modal en error --}}
 @if ($errors->any())

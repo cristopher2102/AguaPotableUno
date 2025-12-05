@@ -47,7 +47,7 @@ class ClienteController extends Controller
             'nombre'      => 'required|string|max:25',
             'ap_paterno'  => 'required|string|max:25',
             'ap_materno'  => 'nullable|string|max:25',
-            'telefono'    => 'nullable|string|max:15',
+            'telefono'    => 'nullable|digits:10',
             'email'       => 'nullable|email|max:50',
             'calle'       => 'nullable|string|max:100',
             'num_casa'    => 'nullable|string|max:10',

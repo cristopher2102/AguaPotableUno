@@ -1,4 +1,5 @@
-<div class="modal fade" id="modalEditar" tabindex="-1" role="dialog" aria-labelledby="modalEditarLabel" aria-hidden="true">
+<div class="modal fade" id="modalEditar" tabindex="-1" role="dialog" aria-labelledby="modalEditarLabel"
+    aria-hidden="true">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
             {{-- El action se llena con JS --}}
@@ -18,43 +19,32 @@
                     <div class="form-row">
                         <div class="form-group col-md-4">
                             <label for="edit_nombre">Nombre</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="edit_nombre"
-                                   name="nombre"
-                                   required>
+                            <input type="text" class="form-control" id="edit_nombre" name="nombre" required>
                         </div>
                         <div class="form-group col-md-4">
                             <label for="edit_ap_paterno">Apellido paterno</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="edit_ap_paterno"
-                                   name="ap_paterno"
-                                   required>
+                            <input type="text" class="form-control" id="edit_ap_paterno" name="ap_paterno" required>
                         </div>
                         <div class="form-group col-md-4">
                             <label for="edit_ap_materno">Apellido materno</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="edit_ap_materno"
-                                   name="ap_materno">
+                            <input type="text" class="form-control" id="edit_ap_materno" name="ap_materno" required>
                         </div>
                     </div>
 
                     <div class="form-row">
                         <div class="form-group col-md-6">
                             <label for="edit_email">Correo</label>
-                            <input type="email"
-                                   class="form-control"
-                                   id="edit_email"
-                                   name="email">
+                            <input type="email" class="form-control" id="edit_email" name="email">
                         </div>
                         <div class="form-group col-md-6">
                             <label for="edit_telefono">Teléfono</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="edit_telefono"
-                                   name="telefono">
+                            <input type="tel" class="form-control solo-numeros" id="edit_telefono" name="telefono"
+                                value="{{ old('telefono') }}" pattern="[0-9]{10}" minlength="10" maxlength="10"
+                                inputmode="numeric" required
+                                title="El teléfono debe contener exactamente 10 dígitos numéricos">
+                            @error('telefono')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                     </div>
 
@@ -62,24 +52,19 @@
                     <div class="form-row">
                         <div class="form-group col-md-6">
                             <label for="edit_calle">Calle</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="edit_calle"
-                                   name="calle">
+                            <input type="text" class="form-control" id="edit_calle" name="calle">
                         </div>
                         <div class="form-group col-md-3">
                             <label for="edit_num_casa">Número de casa</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="edit_num_casa"
-                                   name="num_casa">
+                            <input type="text" class="form-control" id="edit_num_casa" name="num_casa">
                         </div>
                         <div class="form-group col-md-3">
                             <label for="edit_curp">CURP</label>
-                            <input type="text"
-                                   class="form-control"
-                                   id="edit_curp"
-                                   name="curp">
+                            <input type="text" class="form-control @error('curp') is-invalid @enderror" id="edit_curp"
+                                name="curp" value="{{ old('curp') }}"required>
+                            @error('curp')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                     </div>
 
@@ -87,11 +72,8 @@
                     <div class="form-row">
                         <div class="form-group col-md-6">
                             <label for="edit_ine">Actualizar INE (opcional)</label>
-                            <input type="file"
-                                   class="form-control-file"
-                                   id="edit_ine"
-                                   name="ine"
-                                   accept="image/*,application/pdf">
+                            <input type="file" class="form-control-file" id="edit_ine" name="ine"
+                                accept="image/*,application/pdf">
                             <small class="form-text text-muted">
                                 Si seleccionas un archivo, se reemplazará la INE actual.
                             </small>
@@ -105,11 +87,8 @@
                 </div>
 
                 <div class="modal-footer">
-                    <button type="button"
-                            class="btn btn-light"
-                            data-dismiss="modal">Cancelar</button>
-                    <button type="submit"
-                            class="btn btn-primary">Actualizar</button>
+                    <button type="button" class="btn btn-light" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
                 </div>
             </form>
         </div>
