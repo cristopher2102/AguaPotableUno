@@ -37,3 +37,10 @@ Route::middleware(['auth', 'prevent-back-history'])->group(function () {
 
 Route::put('/clientes/activar/{id}', [ClienteController::class, 'activar'])->name('clientes.activar');
 
+//rutas de secciones
+Route::middleware(['auth', 'prevent-back-history'])->group(function () {
+    Route::get('/secciones', [seccionesController::class, 'index'])
+        ->name('secciones.index');
+});
+
+//fin rutas de secciones

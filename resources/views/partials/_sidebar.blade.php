@@ -41,7 +41,7 @@
         </li>
 
         <li class="nav-item">
-            <a class="nav-link" href="#">
+            <a class="nav-link" href="{{ route('secciones') }}">
                 <span class="icon-bg"><i class="mdi mdi-map"></i></span>
                 <span class="menu-title">Secciones</span>
             </a>
