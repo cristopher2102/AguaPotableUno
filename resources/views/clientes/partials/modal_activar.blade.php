@@ -6,7 +6,7 @@
                 @method('PUT')
 
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalActivarLabel">Activar cliente</h5>
+                    <h5 class="modal-title" id="modalActivarLabel">Activar usuario</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
                         <span aria-hidden="true">&times;</span>
                     </button>

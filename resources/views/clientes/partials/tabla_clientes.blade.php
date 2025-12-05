@@ -114,7 +114,7 @@
             @empty
                 <tr>
                     <td colspan="8" class="text-center">
-                        No hay clientes registrados.
+                        No hay Usuarios registrados.
                     </td>
                 </tr>
             @endforelse

@@ -1,6 +1,6 @@
 <div class="d-flex justify-content-between align-items-center mb-3">
     <div>
-        <h4 class="card-title mb-0">Clientes Registrados</h4>
+        <h4 class="card-title mb-0">Usuarios Registrados</h4>
     </div>
 
     <div class="d-flex align-items-center gap-2">

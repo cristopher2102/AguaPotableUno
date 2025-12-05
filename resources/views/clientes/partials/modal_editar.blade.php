@@ -7,7 +7,7 @@
                 @csrf
                 @method('PUT')
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalEditarLabel">Editar cliente</h5>
+                    <h5 class="modal-title" id="modalEditarLabel">Editar usuario</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
                         <span aria-hidden="true">&times;</span>
                     </button>

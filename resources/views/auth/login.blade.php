@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Connect Plus</title>
+    <title>Santa cruz Analco</title>
 
     <!-- plugins:css -->
     <link rel="stylesheet" href="{{ asset('assets/vendors/mdi/css/materialdesignicons.min.css') }}">
@@ -78,11 +78,11 @@
                                 </span>
                                 @enderror
                             </div>
-
+                            {{-- 
                             <div class="my-2 d-flex justify-content-between align-items-center">
                                 <a href="#" class="auth-link text-black">¿Olvidaste tu contraseña?</a>
                             </div>
-
+                             --}}
                             <div class="my-3">
                                 <button type="submit" class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn">
                                     INICIAR SESIÓN
@@ -95,7 +95,7 @@
                 <!-- imagen -->
                 <div class="col-lg-6 login-half-bg d-flex flex-row">
                     <p class="text-white font-weight-medium text-center flex-grow align-self-end">
-                        Copyright &copy; 2018 All rights reserved.
+                        &copy; 2025 Cristopher Amador Pérez & Wendoly Isabel Hernández Hernández.
                     </p>
                 </div>
             </div>

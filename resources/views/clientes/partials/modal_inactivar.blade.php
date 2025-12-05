@@ -6,14 +6,14 @@
                 @csrf
                 @method('DELETE')
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalInactivarLabel">Inactivar cliente</h5>
+                    <h5 class="modal-title" id="modalInactivarLabel">Inactivar usuario</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
 
                 <div class="modal-body">
-                    <p>¿Seguro que deseas <strong>inactivar</strong> al cliente
+                    <p>¿Seguro que deseas <strong>inactivar</strong> al usuario
                         <strong id="inactivarNombre"></strong>?
                     </p>
                     <p class="text-muted mb-0">
@@ -41,7 +41,7 @@
                 @method('PUT')
 
                 <div class="modal-header">
-                    <h5 class="modal-title">Activar cliente</h5>
+                    <h5 class="modal-title">Activar usuario</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar">
                         <span aria-hidden="true">&times;</span>
                     </button>
