@@ -78,11 +78,9 @@
                                 </span>
                                 @enderror
                             </div>
-                            {{-- 
                             <div class="my-2 d-flex justify-content-between align-items-center">
-                                <a href="#" class="auth-link text-black">¿Olvidaste tu contraseña?</a>
+                                <a href="{{ route('password.request') }}">¿Olvidaste tu contraseña?</a>
                             </div>
-                             --}}
                             <div class="my-3">
                                 <button type="submit" class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn">
                                     INICIAR SESIÓN
