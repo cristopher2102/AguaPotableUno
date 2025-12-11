@@ -7,42 +7,49 @@ use App\Models\Persona;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 
 class ClienteController extends Controller
 {
     public function index(Request $request)
-{
-    $search = trim($request->input('search'));
+    {
+        $search = trim($request->input('search'));
 
-    $query = Cliente::with([
-        'persona',
-        'contratos' => function ($q) {
-            $q->where('activo', 1);
-        },
-    ]);
+        try {
+            $query = Cliente::with([
+                'persona',
+                'contratos' => function ($q) {
+                    $q->where('activo', 1);
+                },
+            ]);
 
-    if (!empty($search)) {
-        $query->whereHas('persona', function ($q) use ($search) {
-            $q->where(DB::raw("CONCAT(nombre, ' ', ap_paterno, ' ', COALESCE(ap_materno, ''))"), 'LIKE', "%{$search}%")
-              ->orWhere('nombre', 'LIKE', "%{$search}%")
-              ->orWhere('ap_paterno', 'LIKE', "%{$search}%")
-              ->orWhere('ap_materno', 'LIKE', "%{$search}%");
-        });
+            if (!empty($search)) {
+                $query->whereHas('persona', function ($q) use ($search) {
+                    $q->where(DB::raw("CONCAT(nombre, ' ', ap_paterno, ' ', COALESCE(ap_materno, ''))"), 'LIKE', "%{$search}%")
+                        ->orWhere('nombre', 'LIKE', "%{$search}%")
+                        ->orWhere('ap_paterno', 'LIKE', "%{$search}%")
+                        ->orWhere('ap_materno', 'LIKE', "%{$search}%");
+                });
+            }
+
+            $clientes = $query
+                ->orderBy('idCliente', 'desc')
+                ->paginate(6)
+                ->appends($request->query());
+
+            return view('clientes.UsuarioCliente', compact('clientes', 'search'));
+
+        } catch (\Exception $e) {
+            Log::error('Error al cargar la lista de clientes: ' . $e->getMessage());
+
+            return back()->with('error', 'Ocurrió un error al cargar la lista de clientes.');
+        }
     }
-
-    $clientes = $query
-        ->orderBy('idCliente', 'desc')
-        ->paginate(6)
-        ->appends($request->query());
-
-    return view('clientes.UsuarioCliente', compact('clientes', 'search'));
-}
-
-
 
     public function store(Request $request)
     {
+        // Validación normal de Laravel (si falla, redirige solo con errores)
         $request->validate([
             'nombre'      => 'required|string|max:25',
             'ap_paterno'  => 'required|string|max:25',
@@ -60,7 +67,7 @@ class ClienteController extends Controller
             'ine.max'     => 'El archivo de INE no debe superar los 2 MB.',
         ]);
 
-        // validar nombre completo
+        // Validar nombre completo duplicado
         $existeNombreCompleto = Persona::where('nombre', $request->nombre)
             ->where('ap_paterno', $request->ap_paterno)
             ->where('ap_materno', $request->ap_materno)
@@ -72,41 +79,51 @@ class ClienteController extends Controller
                 ->withInput();
         }
 
-        DB::transaction(function () use ($request) {
+        try {
+            DB::transaction(function () use ($request) {
 
-            $persona = Persona::create([
-                'nombre'      => $request->nombre,
-                'ap_paterno'  => $request->ap_paterno,
-                'ap_materno'  => $request->ap_materno,
-                'telefono'    => $request->telefono,
-                'email'       => $request->email,
-                'calle'       => $request->calle,
-                'num_casa'    => $request->num_casa,
-                'curp'        => $request->curp,
-            ]);
+                $persona = Persona::create([
+                    'nombre'      => $request->nombre,
+                    'ap_paterno'  => $request->ap_paterno,
+                    'ap_materno'  => $request->ap_materno,
+                    'telefono'    => $request->telefono,
+                    'email'       => $request->email,
+                    'calle'       => $request->calle,
+                    'num_casa'    => $request->num_casa,
+                    'curp'        => $request->curp,
+                ]);
 
-            $inePath = null;
-            if ($request->hasFile('ine')) {
-                $inePath = $request->file('ine')->store('ine', 'public');
-            }
+                $inePath = null;
+                if ($request->hasFile('ine')) {
+                    $inePath = $request->file('ine')->store('ine', 'public');
+                }
 
-            Cliente::create([
-                'idPersona' => $persona->idPersona,
-                'ine_path'  => $inePath,
-            ]);
-        });
+                Cliente::create([
+                    'idPersona' => $persona->idPersona,
+                    'ine_path'  => $inePath,
+                ]);
+            });
 
-        return redirect()
-            ->route('usuario.cliente')
-            ->with('success', 'Cliente registrado correctamente.');
+            return redirect()
+                ->route('usuario.cliente')
+                ->with('success', 'Cliente registrado correctamente.');
+
+        } catch (\Exception $e) {
+            Log::error('Error al registrar cliente: ' . $e->getMessage());
+
+            return back()
+                ->with('error', 'Ocurrió un error inesperado al registrar el cliente.')
+                ->withInput();
+        }
     }
-
 
     public function update(Request $request, $id)
     {
+        // Buscar cliente y persona (si no existe lanza 404 normal)
         $cliente = Cliente::with('persona')->findOrFail($id);
         $persona = $cliente->persona;
 
+        // Validación normal
         $request->validate([
             'nombre'      => 'required|string|max:25',
             'ap_paterno'  => 'required|string|max:25',
@@ -129,6 +146,7 @@ class ClienteController extends Controller
             'ine.max'     => 'El archivo de INE no debe superar los 2 MB.',
         ]);
 
+        // Validar nombre completo duplicado, excluyendo la persona actual
         $existeNombreCompleto = Persona::where('nombre', $request->nombre)
             ->where('ap_paterno', $request->ap_paterno)
             ->where('ap_materno', $request->ap_materno)
@@ -141,70 +159,95 @@ class ClienteController extends Controller
                 ->withInput();
         }
 
-        DB::transaction(function () use ($request, $cliente) {
+        try {
+            DB::transaction(function () use ($request, $cliente) {
 
-            $cliente->persona->update([
-                'nombre'     => $request->nombre,
-                'ap_paterno' => $request->ap_paterno,
-                'ap_materno' => $request->ap_materno,
-                'telefono'   => $request->telefono,
-                'email'      => $request->email,
-                'calle'      => $request->calle,
-                'num_casa'   => $request->num_casa,
-                'curp'       => $request->curp,
-            ]);
+                // Actualizar datos de persona
+                $cliente->persona->update([
+                    'nombre'     => $request->nombre,
+                    'ap_paterno' => $request->ap_paterno,
+                    'ap_materno' => $request->ap_materno,
+                    'telefono'   => $request->telefono,
+                    'email'      => $request->email,
+                    'calle'      => $request->calle,
+                    'num_casa'   => $request->num_casa,
+                    'curp'       => $request->curp,
+                ]);
 
-            if ($request->hasFile('ine')) {
-                if ($cliente->ine_path) {
-                    Storage::disk('public')->delete($cliente->ine_path);
+                // Actualizar INE si se envió un archivo nuevo
+                if ($request->hasFile('ine')) {
+                    if ($cliente->ine_path) {
+                        Storage::disk('public')->delete($cliente->ine_path);
+                    }
+                    $cliente->ine_path = $request->file('ine')->store('ine', 'public');
+                    $cliente->save();
                 }
-                $cliente->ine_path = $request->file('ine')->store('ine', 'public');
-                $cliente->save();
-            }
-        });
+            });
 
-        return redirect()
-            ->route('usuario.cliente')
-            ->with('success', 'Cliente actualizado correctamente.');
+            return redirect()
+                ->route('usuario.cliente')
+                ->with('success', 'Cliente actualizado correctamente.');
+
+        } catch (\Exception $e) {
+            Log::error('Error al actualizar cliente: ' . $e->getMessage());
+
+            return back()
+                ->with('error', 'Ocurrió un error al actualizar el cliente.')
+                ->withInput();
+        }
     }
-
 
     public function destroy($id)
     {
-        $cliente = Cliente::with('contratos')->findOrFail($id);
+        try {
+            $cliente = Cliente::with('contratos')->findOrFail($id);
 
-        DB::transaction(function () use ($cliente) {
-            foreach ($cliente->contratos as $contrato) {
-                $contrato->activo = 0;
-                $contrato->save();
-            }
+            DB::transaction(function () use ($cliente) {
+                foreach ($cliente->contratos as $contrato) {
+                    $contrato->activo = 0;
+                    $contrato->save();
+                }
 
-            $cliente->activo = 0;
-            $cliente->save();
-        });
+                $cliente->activo = 0;
+                $cliente->save();
+            });
 
-        return redirect()
-            ->route('usuario.cliente')
-            ->with('success', 'Cliente inactivado correctamente.');
+            return redirect()
+                ->route('usuario.cliente')
+                ->with('success', 'Cliente inactivado correctamente.');
+
+        } catch (\Exception $e) {
+            Log::error('Error al inactivar cliente: ' . $e->getMessage());
+
+            return back()
+                ->with('error', 'No se pudo inactivar el cliente.');
+        }
     }
-
 
     public function activar($id)
     {
-        $cliente = Cliente::with('contratos')->findOrFail($id);
+        try {
+            $cliente = Cliente::with('contratos')->findOrFail($id);
 
-        DB::transaction(function () use ($cliente) {
-            $cliente->activo = 1;
-            $cliente->save();
+            DB::transaction(function () use ($cliente) {
+                $cliente->activo = 1;
+                $cliente->save();
 
-            foreach ($cliente->contratos as $contrato) {
-                $contrato->activo = 1;
-                $contrato->save();
-            }
-        });
+                foreach ($cliente->contratos as $contrato) {
+                    $contrato->activo = 1;
+                    $contrato->save();
+                }
+            });
 
-        return redirect()
-            ->route('usuario.cliente')
-            ->with('success', 'Cliente activado correctamente.');
+            return redirect()
+                ->route('usuario.cliente')
+                ->with('success', 'Cliente activado correctamente.');
+
+        } catch (\Exception $e) {
+            Log::error('Error al activar cliente: ' . $e->getMessage());
+
+            return back()
+                ->with('error', 'No se pudo activar el cliente.');
+        }
     }
 }

@@ -6,6 +6,7 @@ use App\Models\UsuarioSistema;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 
 class LoginController extends Controller
 {
@@ -16,45 +17,65 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
+        // Validación normal (no va en try)
         $request->validate([
             'usuario'  => 'required|string',
             'password' => 'required|string',
         ]);
 
-        $usuario  = $request->input('usuario');
-        $password = $request->input('password');
+        try {
+            $usuario  = $request->input('usuario');
+            $password = $request->input('password');
 
-        // Buscar al usuario
-        $user = UsuarioSistema::where('usuario', $usuario)->first();
+            // Buscar usuario
+            $user = UsuarioSistema::where('usuario', $usuario)->first();
 
-        // Verificar
-        if ($user && Hash::check($password, $user->password_hash)) {
+            // Verificar credenciales
+            if ($user && Hash::check($password, $user->password_hash)) {
 
-            Auth::login($user);
+                Auth::login($user);
 
-            $nombre = $user->nombre ?? $user->usuario;
+                $nombre = $user->nombre ?? $user->usuario;
 
-            return redirect()
-                ->route('usuario.cliente')
-                ->with('success', "Inicio de sesión exitoso. Bienvenido, {$nombre}");
+                return redirect()
+                    ->route('usuario.cliente')
+                    ->with('success', "Inicio de sesión exitoso. Bienvenido, {$nombre}");
+            }
+
+            // Credenciales incorrectas
+            return back()
+                ->with('error', 'Usuario o contraseña incorrectos')
+                ->withInput();
+
+        } catch (\Exception $e) {
+
+            Log::error('Error en login: ' . $e->getMessage());
+
+            return back()
+                ->with('error', 'Ocurrió un error inesperado al iniciar sesión')
+                ->withInput();
         }
-
-        // error de contraseña o usuario
-        return back()
-            ->with('error', 'Usuario o contraseña incorrectos')
-            ->withInput();
     }
 
-    // Cerrar sesion
     public function logout(Request $request)
     {
-        Auth::logout();
+        try {
+            Auth::logout();
 
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
 
-        return redirect()
-            ->route('login')
-            ->with('success', 'Sesión cerrada correctamente');
+            return redirect()
+                ->route('login')
+                ->with('success', 'Sesión cerrada correctamente');
+
+        } catch (\Exception $e) {
+
+            Log::error('Error al cerrar sesión: ' . $e->getMessage());
+
+            return redirect()
+                ->route('login')
+                ->with('error', 'Ocurrió un error al cerrar sesión.');
+        }
     }
 }

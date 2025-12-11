@@ -2,150 +2,90 @@
 <html lang="es">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sistema Almacén</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Santa cruz Analco - Recuperar contraseña</title>
 
-    <!-- Google Font: Source Sans Pro -->
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="../../plugins/fontawesome-free/css/all.min.css">
-    <!-- icheck bootstrap -->
-    <link rel="stylesheet" href="../../plugins/icheck-bootstrap/icheck-bootstrap.min.css">
-    <!-- Theme style -->
-    <link rel="stylesheet" href="../../dist/css/adminlte.min.css">
-    <!-- SweetAlert2 -->
-    <link rel="stylesheet" href="../../plugins/sweetalert2-theme-bootstrap-4/bootstrap-4.min.css">
-    <style>
-        #preloader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.8);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .spinner-border {
-            width: 3rem;
-            height: 3rem;
-        }
-    </style>
+    <!-- CSS de tu plantilla -->
+    <link rel="stylesheet" href="{{ asset('assets/vendors/mdi/css/materialdesignicons.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendors/flag-icon-css/css/flag-icon.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/vendors/css/vendor.bundle.base.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/demo_1/style.css') }}">
+    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.png') }}" />
+    <link rel="stylesheet" href="{{ asset('assets/css/modals.css') }}">
 </head>
 
-<body class="hold-transition login-page">
-<div class="login-box">
-    <div class="card card-outline card-primary">
-        <div class="card-header text-center">
-            <p class="h1"><b>Almacén</b>PLUS</p>
-        </div>
-        <div class="card-body">
-            <p class="login-box-msg">¿Olvidaste tu contraseña? <br>Aquí puedes recuperarla fácilmente.</p>
-            <form id="registroForm" action="{{route("password.email")}}" method="post">
-                @csrf
-                @method('PUT')
-                <div class="input-group mb-3">
-                    <input type="text" class="form-control" name="correo" placeholder="Correo Electrónico">
-                    <div class="input-group-append">
-                        <div class="input-group-text">
-                            <span class="fas fa-envelope"></span>
+<body>
+<div class="container-scroller">
+    <div class="container-fluid page-body-wrapper full-page-wrapper">
+        <div class="content-wrapper d-flex align-items-center auth px-0">
+            <div class="row w-100 mx-0">
+                <div class="col-lg-4 mx-auto">
+                    <div class="auth-form-light text-left py-5 px-4 px-sm-5">
+                        <div class="brand-logo text-center mb-3">
+                            {{-- Aquí puedes poner tu logo si quieres --}}
+                            <h3 class="mb-0">Sistema Agua Potable</h3>
+                            <small>Santa Cruz Analco</small>
                         </div>
+
+                        <h4 class="mb-2">¿Olvidaste tu contraseña?</h4>
+                        <p class="mb-4">Escribe el correo con el que estás registrado y te enviaremos un enlace para restablecerla.</p>
+
+                        {{-- Mensaje desde el controlador --}}
+                        @if (session('mensaje'))
+                            <div class="alert alert-info">
+                                {{ session('mensaje') }}
+                            </div>
+                        @endif
+
+                        <form id="registroForm" action="{{ route('password.email') }}" method="POST" class="pt-3">
+                            @csrf
+                            @method('PUT')
+
+                            <div class="form-group">
+                                <label for="correo">Correo electrónico</label>
+                                <input type="email"
+                                       class="form-control form-control-lg @error('correo') is-invalid @enderror"
+                                       id="correo"
+                                       name="correo"
+                                       placeholder="correo@ejemplo.com"
+                                       value="{{ old('correo') }}">
+                                @error('correo')
+                                <span class="invalid-feedback" role="alert">
+                                    <strong>{{ $message }}</strong>
+                                </span>
+                                @enderror
+                            </div>
+
+                            <div class="mt-3">
+                                <button type="submit" class="btn btn-block btn-primary btn-lg font-weight-medium auth-form-btn">
+                                    Solicitar nueva contraseña
+                                </button>
+                            </div>
+
+                            <div class="mt-3 text-center">
+                                <a href="{{ route('login') }}" class="auth-link text-black">
+                                    Volver al inicio de sesión
+                                </a>
+                            </div>
+                        </form>
+
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-12">
-                        <button type="submit" class="btn btn-primary btn-block">Solicita una nueva contraseña</button>
-                    </div>
-                    <!-- /.col -->
-                </div>
-            </form>
-            <p class="mt-3 mb-1">
-                <a href="{{route('login')}}">Iniciar Sesión</a>
-            </p>
+            </div>
         </div>
-        <!-- /.login-card-body -->
+        <!-- content-wrapper ends -->
     </div>
+    <!-- page-body-wrapper ends -->
 </div>
-<!-- /.login-box -->
+<!-- container-scroller -->
 
-<div id="preloader">
-    <div class="spinner-border text-primary" role="status">
-        <span class="visually-hidden"> </span>
-    </div>
-</div>
+<!-- JS de tu plantilla -->
+<script src="{{ asset('assets/vendors/js/vendor.bundle.base.js') }}"></script>
+<script src="{{ asset('assets/js/off-canvas.js') }}"></script>
+<script src="{{ asset('assets/js/hoverable-collapse.js') }}"></script>
+<script src="{{ asset('assets/js/misc.js') }}"></script>
+<script src="{{ asset('assets/js/settings.js') }}"></script>
+<script src="{{ asset('assets/js/todolist.js') }}"></script>
 
-{{--*******************************************--}}
-{{--Zona para registrar archivos JS de Jascript--}}
-{{--*******************************************--}}
-<!-- jQuery -->
-<script src="../../plugins/jquery/jquery.min.js"></script>
-<!-- Bootstrap 4 -->
-<script src="../../plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
-<!-- AdminLTE App -->
-<script src="../../dist/js/adminlte.min.js"></script>
-<!-- SweetAlert2 -->
-<script src="../../plugins/sweetalert2/sweetalert2.min.js"></script>
-<!-- jquery-validation -->
-<script src="../../plugins/jquery-validation/jquery.validate.min.js"></script>
-<script src="../../plugins/jquery-validation/additional-methods.min.js"></script>
-
-{{--************************************************--}}
-{{--Zona para cargar mensajes de error de tipo Toast--}}
-{{--************************************************--}}
-<script>
-    $(document).ready(function () {
-        var Toast = Swal.mixin({
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000
-        });
-
-        @if (session('sessionRecuperarContrasennia') == 'false')
-            Toast.fire({
-                icon: 'success',
-                title: '{{session('mensaje')}}'
-            })
-        @endif
-
-        $(function () {
-            $.validator.setDefaults({
-                submitHandler: function () {
-                    $('#preloader').css('display', 'flex'); // Muestra el preloader
-                    $('#registroForm').submit();
-                }
-            });
-
-            $('#registroForm').validate({
-                rules: {
-                    correo: {
-                        required: true,
-                        email: true
-                    },
-                },
-                messages: {
-                    correo: {
-                        required: "Ingresa tu correo electrónico",
-                        email: "Ingresa un correo electrónico válido"
-                    },
-                },
-                errorElement: 'span',
-                errorPlacement: function (error, element) {
-                    error.addClass('invalid-feedback');
-                    element.closest('.input-group').append(error);
-                },
-                highlight: function (element, errorClass, validClass) {
-                    $(element).addClass('is-invalid');
-                },
-                unhighlight: function (element, errorClass, validClass) {
-                    $(element).removeClass('is-invalid');
-                }
-            });
-        });
-    });
-</script>
 </body>
 </html>
