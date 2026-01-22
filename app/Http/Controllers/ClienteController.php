@@ -49,7 +49,7 @@ class ClienteController extends Controller
 
     public function store(Request $request)
     {
-        // Validación normal de Laravel (si falla, redirige solo con errores)
+        // Validacion
         $request->validate([
             'nombre'      => 'required|string|max:25',
             'ap_paterno'  => 'required|string|max:25',
@@ -67,7 +67,7 @@ class ClienteController extends Controller
             'ine.max'     => 'El archivo de INE no debe superar los 2 MB.',
         ]);
 
-        // Validar nombre completo duplicado
+        // Validar nombre
         $existeNombreCompleto = Persona::where('nombre', $request->nombre)
             ->where('ap_paterno', $request->ap_paterno)
             ->where('ap_materno', $request->ap_materno)
@@ -102,7 +102,10 @@ class ClienteController extends Controller
                     'idPersona' => $persona->idPersona,
                     'ine_path'  => $inePath,
                 ]);
+
             });
+
+            db::commit();
 
             return redirect()
                 ->route('usuario.cliente')
@@ -110,7 +113,7 @@ class ClienteController extends Controller
 
         } catch (\Exception $e) {
             Log::error('Error al registrar cliente: ' . $e->getMessage());
-
+            db::rollBack();
             return back()
                 ->with('error', 'Ocurrió un error inesperado al registrar el cliente.')
                 ->withInput();
